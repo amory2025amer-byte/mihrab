@@ -686,6 +686,41 @@
     line-height: 1.7;
   }
 
+  /* ---------- ad banner ---------- */
+  .ad-section {
+    padding: 1.9rem 0;
+    border-top: 1px solid var(--border-soft);
+  }
+  .ad-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    overflow: hidden;
+  }
+  .ad-label {
+    font-size: 0.68rem;
+    color: rgba(166, 178, 198, 0.55);
+    line-height: 1;
+  }
+  .ad-frame {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 468px;
+    height: 60px;
+    flex: none;
+    overflow: hidden;
+    border-radius: 8px;
+    transform-origin: top center;
+  }
+  .ad-frame iframe {
+    display: block;
+    border: 0;
+    max-width: none;
+  }
+
   /* ---------- steps ---------- */
   .steps-section {
     padding: 3.25rem 0 4rem;
@@ -1120,66 +1155,6 @@
     </div>
   </section>
 
-  <section id="steps" class="steps-section">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="section-eyebrow">كيف يعمل</p>
-        <h2 class="section-title">ثلاث خطوات فقط</h2>
-        <p class="section-lead">من الفكرة إلى فيديو جاهز للنشر في دقائق، مباشرة من متصفحك.</p>
-      </div>
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-top">
-            <span class="step-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 1.5z"/><path d="M19 18v3H6a2 2 0 0 1-2-1.5"/><path d="M8.5 7.5h6M8.5 11h4"/></svg>
-            </span>
-            <span class="step-index">٠١</span>
-          </div>
-          <h3>اختر الآيات</h3>
-          <p>حدّد السورة ونطاق الآيات من نص عثماني دقيق، مع إمكانية عرض آية واحدة أو مقطع متكامل.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-top">
-            <span class="step-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg>
-            </span>
-            <span class="step-index">٠٢</span>
-          </div>
-          <h3>اختر التلاوة والخلفية</h3>
-          <p>اختر قارئك المفضل وخلفية من خمسة أجواء بصرية، أو ارفع صورتك الخاصة، وحدّد المقاس المناسب.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-top">
-            <span class="step-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
-            </span>
-            <span class="step-index">٠٣</span>
-          </div>
-          <h3>حمّل وانشر</h3>
-          <p>عاين الفيديو ثم صدّره بجودة عالية. على الهاتف احفظه في الصور أو شاركه مباشرة مع تطبيقاتك.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <strong>محراب</strong>
-        <p>نصوص قرآنية موثوقة وتلاوات لأبرز القرّاء، جاهزة للريلز واليوتيوب.</p>
-      </div>
-      <nav class="footer-nav" aria-label="روابط التذييل">
-        <a href="#studio">الاستوديو</a>
-        <a href="#steps">كيف يعمل</a>
-        <button type="button" id="consentSettings">إعدادات الكوكيز</button>
-      </nav>
-    </div>
-    <p class="footer-copy">© ٢٠٢٦ محراب — استوديو الفيديو القرآني.</p>
-  </div>
-</footer>
-
 <div class="consent" id="consent" hidden>
   <div class="consent-card" role="dialog" aria-modal="false" aria-labelledby="consentTitle">
     <h3 id="consentTitle">ملفات تعريف الارتباط</h3>
@@ -1221,10 +1196,6 @@
     </div>
   </div>
 </div>
-
-<noscript>
-  <div style="padding:1rem;text-align:center;color:#F4F1E8;">هذا الموقع يحتاج إلى تفعيل JavaScript لإنشاء الفيديوهات.</div>
-</noscript>
 
 <script>
 (function () {
@@ -1800,7 +1771,6 @@
     notice: document.getElementById("notice"),
     error: document.getElementById("error"),
     consent: document.getElementById("consent"),
-    consentSettings: document.getElementById("consentSettings"),
     resultModal: document.getElementById("resultModal"),
     resultBackdrop: document.getElementById("resultBackdrop"),
     resultVideo: document.getElementById("resultVideo"),
@@ -2757,6 +2727,19 @@
     }
   }
 
+  /* ---------- البانر الإعلاني ---------- */
+  var BANNER_WIDTH = 468;
+  var BANNER_HEIGHT = 60;
+
+  function fitBanner() {
+    var frame = document.getElementById("bannerFrame");
+    if (!frame || !frame.parentNode) return;
+    var available = frame.parentNode.clientWidth;
+    var scale = Math.min(1, available / BANNER_WIDTH);
+    frame.style.transform = "scale(" + scale + ")";
+    frame.style.marginBottom = Math.round(BANNER_HEIGHT * (scale - 1)) + "px";
+  }
+
   /* ---------- موافقة الكوكيز ---------- */
   var CONSENT_KEY = "mihrab:cookie-consent";
 
@@ -2796,12 +2779,6 @@
         el.consent.hidden = true;
       });
     });
-
-    if (el.consentSettings) {
-      el.consentSettings.addEventListener("click", function () {
-        el.consent.hidden = false;
-      });
-    }
   }
 
   /* ---------- التشغيل ---------- */
@@ -2816,6 +2793,15 @@
     drawHero();
     initConsent();
     scheduleIdleText();
+
+    fitBanner();
+    setTimeout(fitBanner, 400);
+    window.addEventListener("load", fitBanner);
+    window.addEventListener("resize", fitBanner);
+    document.addEventListener("click", function (event) {
+      var trigger = event.target && event.target.closest ? event.target.closest("#consentSettings") : null;
+      if (trigger) el.consent.hidden = false;
+    });
 
     el.playBtn.addEventListener("click", function () {
       if (state.phase === "playing") stop();
@@ -2866,6 +2852,92 @@
   }
 })();
 </script>
+
+  <section class="ad-section" aria-label="إعلان">
+    <div class="wrap">
+      <div class="ad-slot">
+        <span class="ad-label">إعلان</span>
+        <div class="ad-frame" id="bannerFrame">
+          <script>
+            atOptions = {
+              'key' : '925ae898d20d6eaaf6ed7af4f99596a2',
+              'format' : 'iframe',
+              'height' : 60,
+              'width' : 468,
+              'params' : {}
+            };
+          </script>
+          <script data-cfasync="false" src="https://bauval.org/22/925ae898d20d6eaaf6ed7af4f99596a2"></script>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" class="steps-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-eyebrow">كيف يعمل</p>
+        <h2 class="section-title">ثلاث خطوات فقط</h2>
+        <p class="section-lead">من الفكرة إلى فيديو جاهز للنشر في دقائق، مباشرة من متصفحك.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 1.5z"/><path d="M19 18v3H6a2 2 0 0 1-2-1.5"/><path d="M8.5 7.5h6M8.5 11h4"/></svg>
+            </span>
+            <span class="step-index">٠١</span>
+          </div>
+          <h3>اختر الآيات</h3>
+          <p>حدّد السورة ونطاق الآيات من نص عثماني دقيق، مع إمكانية عرض آية واحدة أو مقطع متكامل.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg>
+            </span>
+            <span class="step-index">٠٢</span>
+          </div>
+          <h3>اختر التلاوة والخلفية</h3>
+          <p>اختر قارئك المفضل وخلفية من خمسة أجواء بصرية، أو ارفع صورتك الخاصة، وحدّد المقاس المناسب.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+            </span>
+            <span class="step-index">٠٣</span>
+          </div>
+          <h3>حمّل وانشر</h3>
+          <p>عاين الفيديو ثم صدّره بجودة عالية. على الهاتف احفظه في الصور أو شاركه مباشرة مع تطبيقاتك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <strong>محراب</strong>
+        <p>نصوص قرآنية موثوقة وتلاوات لأبرز القرّاء، جاهزة للريلز واليوتيوب.</p>
+      </div>
+      <nav class="footer-nav" aria-label="روابط التذييل">
+        <a href="#studio">الاستوديو</a>
+        <a href="#steps">كيف يعمل</a>
+        <button type="button" id="consentSettings">إعدادات الكوكيز</button>
+      </nav>
+    </div>
+    <p class="footer-copy">© ٢٠٢٦ محراب — استوديو الفيديو القرآني.</p>
+  </div>
+</footer>
+
+<noscript>
+  <div style="padding:1rem;text-align:center;color:#F4F1E8;">هذا الموقع يحتاج إلى تفعيل JavaScript لإنشاء الفيديوهات.</div>
+</noscript>
+
+
 
 <!-- إعلان Social Bar -->
 <script data-cfasync="false" src="https://bauval.org/14/f71873d47bbd55ea00b3d919455d2dd3"></script>
